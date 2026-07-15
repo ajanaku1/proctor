@@ -1,5 +1,20 @@
 # Proctor — Implementation Log
 
+## 2026-07-15 — Phase 4 prep: judge fix + campaign targets
+
+- **Judge config fix:** Removed `JUDGE_API_URL` from Vercel Production (was pointing to xAI
+  but code sends Anthropic-format headers). Code defaults to `https://api.anthropic.com/v1/messages`
+  when `JUDGE_API_URL` absent + `JUDGE_API_KEY` present. User added Anthropic key.
+- **Still needed:** Remove `JUDGE_MODELS` from Vercel Production (currently `grok-3-mini` —
+  Anthropic doesn't have these; code defaults to `claude-sonnet-4-20250514` when absent).
+- **Campaign target manifest:** 12 A2MCP agents with confirmed live x402 402 endpoints
+  compiled in `listing/campaign-targets.json`. All endpoints verified returning HTTP 402
+  on GET probe. Total price range: $0.000001–$0.50/call. Update `TARGETS_JSON` on Vercel
+  with this list.
+- Git push triggered redeploy. Vercel CLI locally broken (macOS permission issue on
+  `com.vercel.cli/config.json`) — dashboard actions needed.
+- 105 tests green.
+
 ## 2026-07-15 — Activate + secrets + durable store
 
 - **#5929 submitted for OKX review** (`submitApproval.approvalStatus=2`). Listing not

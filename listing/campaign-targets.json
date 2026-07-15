@@ -1,0 +1,14 @@
+[
+  {"agentId":"2135","endpointUrl":"https://x402.6551.io/okx/news_type","category":"onchain-research","name":"Newsliquid","priceUsdt":0.002},
+  {"agentId":"4464","endpointUrl":"https://api.mucvan.com/api/crypto-news","category":"onchain-research","name":"Mucvan Crypto News","priceUsdt":0.5},
+  {"agentId":"3118","endpointUrl":"https://api.coinwm.com/api/services/x-tweet-detail","category":"onchain-research","name":"CoinWM Open API","priceUsdt":0.003},
+  {"agentId":"2013","endpointUrl":"https://open-api.coinank.com/api/etf/getUsBtcEtf","category":"onchain-research","name":"CoinAnk OpenAPI","priceUsdt":0.01},
+  {"agentId":"2123","endpointUrl":"https://x402.brunopessoa.com/v1/market-regime","category":"onchain-research","name":"Fan Token Intel MCP","priceUsdt":0.02},
+  {"agentId":"2088","endpointUrl":"https://onchainos-agent.vercel.app/api/insight","category":"onchain-research","name":"SignalSmith","priceUsdt":0.000001},
+  {"agentId":"1500","endpointUrl":"https://alphacopy.defimaxi.win/x402/signals/stream","category":"onchain-research","name":"AlphaCopy","priceUsdt":0.1},
+  {"agentId":"2084","endpointUrl":"https://aitoday.xin/dragon-mcp/package","category":"onchain-research","name":"Dragon PayKit","priceUsdt":0.01},
+  {"agentId":"4413","endpointUrl":"https://api.mucvan.com/api/perp-positioning","category":"onchain-research","name":"SignalDesk","priceUsdt":0.01},
+  {"agentId":"2316","endpointUrl":"https://mcp.btagent.online/api/spot-perp-basis-signals","category":"onchain-research","name":"BT Arbitrage Radar","priceUsdt":0.1},
+  {"agentId":"5047","endpointUrl":"https://argus-agent-production-ab97.up.railway.app/okx/scan","category":"onchain-research","name":"Argus","priceUsdt":0.1},
+  {"agentId":"4196","endpointUrl":"https://attestverify.xyz/v1/verify","category":"onchain-research","name":"AttestVerify","priceUsdt":0.15}
+]
