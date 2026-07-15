@@ -65,7 +65,7 @@ export function loadConfig(env: Env): ServiceConfig {
     judgeApiUrl: env.JUDGE_API_URL || ((env.JUDGE_API_KEY || env.ANTHROPIC_API_KEY) ? 'https://api.anthropic.com/v1/messages' : ''),
     judgeApiKey: env.JUDGE_API_KEY || env.ANTHROPIC_API_KEY || '',
     judgeModels:
-      env.JUDGE_API_KEY
+      (env.JUDGE_API_KEY || env.ANTHROPIC_API_KEY)
         ? (env.JUDGE_MODELS ?? 'claude-sonnet-4-20250514,claude-sonnet-4-20250514,claude-sonnet-4-20250514')
             .split(',')
             .map((model) => model.trim())
