@@ -19,3 +19,11 @@ skills-lock.json
 .agents/
 .claude/
 .codewhale/
+
+# OS
+.DS_Store
+*.log
+
+# Build
+dist/
+build/

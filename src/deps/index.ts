@@ -58,7 +58,7 @@ export function buildDeps(env: Record<string, string | undefined>): ProctorDeps 
     config.judgeModels.length > 0
       ? config.judgeModels
       : config.judgeApiKey
-        ? ['grok-3-mini', 'grok-3-mini', 'grok-3-mini']
+        ? ['claude-sonnet-4-20250514', 'claude-sonnet-4-20250514', 'claude-sonnet-4-20250514']
         : [];
   return {
     store: openStore(env),
