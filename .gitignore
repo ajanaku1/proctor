@@ -1,0 +1,21 @@
+# Local scaffolding (not published)
+Goal.md
+prompt.md
+plan.md
+proposals/
+
+# Secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+.vercel/
+skills-lock.json
+
+# External tooling
+.agents/
+.claude/
+.codewhale/
