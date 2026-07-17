@@ -184,9 +184,9 @@ async function runPaidExam(
 }
 
 export async function handleExam(req: ProctorRequest, deps: ProctorDeps): Promise<ApiResponse> {
+  if (req.paymentHeader === null) return paymentRequired(deps, examPrice(deps));
   const targetAgentId = strField(req.body, 'targetAgentId');
   if (!targetAgentId) return badRequest('targetAgentId is required');
-  if (req.paymentHeader === null) return paymentRequired(deps, examPrice(deps));
   const target = await deps.registry.resolve(targetAgentId);
   if (!target) return notFound(`unknown agent: ${targetAgentId}`);
   const payment = await gate(req.paymentHeader, deps, examPrice(deps));
@@ -220,14 +220,14 @@ export async function handleExam(req: ProctorRequest, deps: ProctorDeps): Promis
 }
 
 export async function handleLookup(req: ProctorRequest, deps: ProctorDeps): Promise<ApiResponse> {
-  const agentId = strField(req.body, 'agentId');
-  if (!agentId) return badRequest('agentId is required');
   const price: Price = {
     priceUsdt: deps.config.lookupPriceUsdt,
     description: 'Proctor grade lookup',
     path: '/api/lookup',
   };
   if (req.paymentHeader === null) return paymentRequired(deps, price);
+  const agentId = strField(req.body, 'agentId');
+  if (!agentId) return badRequest('agentId is required');
   const payment = await gate(req.paymentHeader, deps, price);
   if (!payment.paid) return payment.response;
   return {
@@ -319,14 +319,14 @@ async function loadChallenge(
 }
 
 export async function handleChallenge(req: ProctorRequest, deps: ProctorDeps): Promise<ApiResponse> {
+  const price = challengePrice(deps);
+  if (req.paymentHeader === null) return paymentRequired(deps, price);
   const verdictReceiptHash = strField(req.body, 'verdictReceiptHash');
   const probeId = strField(req.body, 'probeId');
   const challengerAddress = strField(req.body, 'challengerAddress');
   if (!verdictReceiptHash || !probeId || !challengerAddress) {
     return badRequest('verdictReceiptHash, probeId, and challengerAddress are required');
   }
-  const price = challengePrice(deps);
-  if (req.paymentHeader === null) return paymentRequired(deps, price);
   const payment = await gate(req.paymentHeader, deps, price);
   if (!payment.paid) return payment.response;
 
