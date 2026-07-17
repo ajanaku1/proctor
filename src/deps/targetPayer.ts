@@ -18,8 +18,8 @@ function toHexKey(privateKey: string): `0x${string}` {
   return (privateKey.startsWith('0x') ? privateKey : `0x${privateKey}`) as `0x${string}`;
 }
 
-/** Signs x402 v2 `exact` payments (EIP-3009) with a local key — the serverless
- *  stand-in for the CLI's TEE signer when the exam runner pays targets. */
+/** Signs x402 v2 `exact` payments (EIP-3009) with a local key — the
+ *  serverless stand-in for the CLI's TEE signer when the exam runner pays targets. */
 export function localSignPayment(config: PayerConfig): RunnerDeps['signPayment'] {
   const account = privateKeyToAccount(toHexKey(config.privateKey));
   const client = new x402Client().register(

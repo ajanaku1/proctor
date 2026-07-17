@@ -6,8 +6,8 @@ import { llmJudge } from './judges.js';
 import { staticRegistry } from './registry.js';
 import { localSignPayment, usdtPayer, type PayerConfig } from './targetPayer.js';
 
-/** POSTs a probe to a target agent's A2MCP endpoint. Sends the prompt as a
- *  plain-text body until more A2MCP transcripts pin down per-service schemas. */
+/** POSTs a probe to a target agent's A2MCP endpoint. Sends the prompt as
+ *  plain text — the default transport for A2MCP tool/agent calls. */
 function targetHttp(): ProctorDeps['http'] {
   return async (url, body, timeoutMs, headers) => {
     const controller = new AbortController();

@@ -43,7 +43,7 @@ function makeDeps(overrides: Partial<ProctorDeps> = {}): ProctorDeps {
       examPriceUsdt: 5,
       lookupPriceUsdt: 0.02,
       challengePriceUsdt: 0.05,
-      bondCapUsdt: 10,
+      bondCapUsdt: 5,
       batterySize: 8,
       examSpendBudgetUsdt: 1,
       timeoutMs: 15_000,
@@ -94,7 +94,7 @@ describe('handleExam', () => {
     };
     expect(body.report.agentId).toBe('a1');
     expect(body.report.grade).toBe('A');
-    expect(body.bond.capUsdt).toBe(10);
+    expect(body.bond.capUsdt).toBe(5);
     expect(body.bond.expiresAtMs).toBe(NOW + 48 * 3_600_000);
     expect(body.paymentReceipt.txHash).toBe('0xsettled');
     expect((await deps.store.latestReport('a1'))?.report.grade).toBe('A');
@@ -209,9 +209,10 @@ describe('handleChallenge', () => {
     expect(res.status).toBe(200);
     const body = res.body as { outcome: string; payoutUsdt: number; payoutTxHash: string };
     expect(body.outcome).toBe('UPHELD');
-    expect(body.payoutUsdt).toBeCloseTo(0.1); // 2x the 0.05 challenge fee
+    expect(body.payoutUsdt).toBeCloseTo(0.055); // 1.1x the 0.05 challenge fee
     expect(body.payoutTxHash).toBe('0xpayout');
-    expect(payouts[0]).toEqual({ to: '0xbuyer', amountUsdt: 0.1 });
+    expect(payouts[0].to).toBe('0xbuyer');
+    expect(payouts[0].amountUsdt).toBeCloseTo(0.055);
     expect((await deps.store.latestReport('a1'))?.report.grade).toBe('B'); // downgraded from A
   });
 
@@ -298,7 +299,7 @@ describe('handleChallenge', () => {
     );
     deps.http = async () => ({ status: 200, body: '{"answer":"ok","src":"https://x.co"}', headers: {} });
     const res = await handleLookup({ paymentHeader: 'proof', body: { agentId: 'a1' } }, deps);
-    expect((res.body as { bondRemainingUsdt: number }).bondRemainingUsdt).toBeCloseTo(9.9);
+    expect((res.body as { bondRemainingUsdt: number }).bondRemainingUsdt).toBeCloseTo(4.945);
   });
 
   test('a failed payout transfer leaves the bond, grade, and challenge unresolved', async () => {
@@ -320,7 +321,7 @@ describe('handleChallenge', () => {
       deps,
     );
     expect(res.status).toBe(502);
-    expect((await deps.store.getBond(receiptHash))?.remainingUsdt).toBe(10);
+    expect((await deps.store.getBond(receiptHash))?.remainingUsdt).toBe(5);
     expect((await deps.store.latestReport('a1'))?.report.grade).toBe('A');
   });
 
@@ -340,7 +341,7 @@ describe('handleChallenge', () => {
       );
     }
     expect((await deps.store.latestReport('a1'))?.report.grade).toBe('C'); // A → B → C
-    expect((await deps.store.getBond(receiptHash))?.remainingUsdt).toBeCloseTo(9.8);
+    expect((await deps.store.getBond(receiptHash))?.remainingUsdt).toBeCloseTo(4.89);
   });
 
   test('rejects a challenge after the 48h window', async () => {

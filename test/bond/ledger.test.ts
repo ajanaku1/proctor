@@ -41,12 +41,12 @@ describe('issueBond', () => {
 });
 
 describe('resolveChallenge', () => {
-  test('upholds when the re-run contradicts the original section result and pays 2x fee', () => {
+  test('upholds when the re-run contradicts the original section result and pays fee + 10%', () => {
     const bond = freshBond(10);
     const { resolution, bond: after } = resolveChallenge(bond, challengeInput());
     expect(resolution.outcome).toBe('UPHELD');
-    expect(resolution.payoutUsdt).toBe(4); // 2 x 2 USDT fee
-    expect(after.remainingUsdt).toBe(6);
+    expect(resolution.payoutUsdt).toBeCloseTo(2.2); // 1.1 x 2 USDT fee
+    expect(after.remainingUsdt).toBeCloseTo(7.8);
   });
 
   test('caps the payout at the bond remaining balance', () => {
@@ -105,7 +105,7 @@ describe('resolveChallenge', () => {
 
   test('rejects further payouts once the bond is exhausted', () => {
     const bond = freshBond(4);
-    const first = resolveChallenge(bond, challengeInput({ feePaidUsdt: 2 })); // pays 4, exhausts
+    const first = resolveChallenge(bond, challengeInput({ feePaidUsdt: 4 })); // 1.1 x 4 = 4.4, capped at 4, exhausts
     expect(first.bond.remainingUsdt).toBe(0);
     const second = resolveChallenge(first.bond, challengeInput({ challengerId: 'buyer-2' }));
     expect(second.resolution.outcome).toBe('BOND_EXHAUSTED');

@@ -50,7 +50,7 @@ export function loadConfig(env: Env): ServiceConfig {
       examPriceUsdt: numeric(env, 'EXAM_PRICE_USDT', 5),
       lookupPriceUsdt: numeric(env, 'LOOKUP_PRICE_USDT', 0.02),
       challengePriceUsdt: numeric(env, 'CHALLENGE_PRICE_USDT', 0.05),
-      bondCapUsdt: numeric(env, 'BOND_CAP_USDT', 10),
+      bondCapUsdt: numeric(env, 'BOND_CAP_USDT', 5), // defaults to exam price — money we actually collected
       batterySize: numeric(env, 'BATTERY_SIZE', 8),
       examSpendBudgetUsdt: numeric(env, 'EXAM_SPEND_BUDGET_USDT', 1),
       timeoutMs: numeric(env, 'TIMEOUT_MS', 15_000),

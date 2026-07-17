@@ -25,7 +25,7 @@ describe('loadConfig', () => {
     expect(cfg.handler.examPriceUsdt).toBe(5);
     expect(cfg.handler.lookupPriceUsdt).toBe(0.02);
     expect(cfg.handler.challengePriceUsdt).toBe(0.05);
-    expect(cfg.handler.bondCapUsdt).toBe(10);
+    expect(cfg.handler.bondCapUsdt).toBe(5);
     expect(cfg.handler.batterySize).toBe(8);
     expect(cfg.handler.examSpendBudgetUsdt).toBe(1);
     expect(cfg.handler.timeoutMs).toBe(15_000);

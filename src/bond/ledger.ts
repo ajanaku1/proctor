@@ -84,8 +84,9 @@ export function resolveChallenge(
   challenge: ChallengeInput,
 ): { resolution: ChallengeResolution; bond: VerdictBond } {
   const outcome = decideOutcome(bond, challenge);
+  // Payout = challenger's fee refunded + 10% bonus from Proctor
   const payoutUsdt =
-    outcome === 'UPHELD' ? Math.min(2 * challenge.feePaidUsdt, bond.remainingUsdt) : 0;
+    outcome === 'UPHELD' ? Math.min(1.1 * challenge.feePaidUsdt, bond.remainingUsdt) : 0;
   const downgradedGrade = outcome === 'UPHELD' ? downgradeGrade(bond.grade) : undefined;
   const resolution: ChallengeResolution = {
     outcome,
